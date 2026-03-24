@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IronPulse Gym Club | Train with Intensity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET & BASE ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+}
+html{
+    scroll-behavior:smooth;
+    height: 100%;
+}
+
+/* ===== COLORS ===== */
+:root{
+    --primary:#e63946;
+    --dark:#111;
+    --light:#f5f5f5;
+    --gray:#2c3e2f;
+}
+
+/* ===== DYNAMIC GYM BACKGROUND (ADDED FROM WEB) ===== */
+body{
+    background: #0a0a0a; /* fallback for slow connection */
+    background-image: url('https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&dpr=2');
+    background-size: cover;
+    background-position: center 30%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* subtle dark overlay for better text depth (optional, keeps contrast rich) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* make sure all content sits above overlay */
+body > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== GENERAL SECTION STYLING (SEMI-TRANSPARENT GLASS EFFECT) ===== */
+section{
+    padding: 70px 10%;
+    background: rgba(250, 250, 252, 0.88) !important;
+    backdrop-filter: blur(1px);
+    border-radius: 0;
+    margin-bottom: 0;
+    transition: all 0.2s;
+    box-shadow: 0 0 0 1px rgba(255,255,240,0.2);
+}
+
+/* hero specific extra polish */
+.hero {
+    background: rgba(248, 248, 252, 0.9) !important;
+}
+
+/* features, classes, contact all inherit transparent-lux look */
+.features, .classes, .contact {
+    background: rgba(245, 245, 250, 0.88) !important;
+}
+
+/* individual cards / modules get soft translucent white */
+.feature, .plan, .class-card, .trainer {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255,255,240,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s;
+    box-shadow: 0 10px 20px -8px rgba(0,0,0,0.1);
+}
+
+.feature:hover, .plan:hover, .class-card:hover, .trainer:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.96) !important;
+}
+
+/* ===== NAVBAR (GLASS STYLE) ===== */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+    z-index:1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 10%;
+}
+.logo{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #1e1e2a, #2d2d3a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: #111;
+}
+.logo span{
+    color:var(--primary);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+}
+.nav a{
+    margin-left:26px;
+    text-decoration:none;
+    color:#1f1f2f;
+    font-weight:600;
+    transition: 0.2s;
+}
+.nav a:hover{
+    color:var(--primary);
+    transform: translateY(-1px);
+}
+
+/* ===== HERO SECTION ===== */
+.hero-content{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+.hero h1{
+    font-size:44px;
+    font-weight:800;
+    line-height:1.2;
+}
+.hero h1 span{
+    color:var(--primary);
+}
+.hero ul li{
+    margin:8px 0;
+    font-weight:500;
+}
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 28px;
+    background:var(--primary);
+    color:#fff;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:bold;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(230,57,70,0.3);
+}
+.btn:hover{
+    opacity:0.9;
+    transform: scale(1.02);
+    background: #c1121f;
+    box-shadow: 0 6px 14px rgba(230,57,70,0.4);
+}
+
+/* ===== FEATURE GRID ===== */
+.feature-box{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top: 20px;
+}
+.feature{
+    padding:28px;
+    border-radius:24px;
+}
+.feature h3{
+    color:var(--primary);
+    font-size: 1.6rem;
+}
+
+/* ===== PRICING PLANS ===== */
+.plans{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top: 30px;
+}
+.plan{
+    padding:30px 20px;
+    border-radius:28px;
+    text-align:center;
+}
+.plan h3{
+    font-size: 1.8rem;
+    color:var(--primary);
+}
+.price{
+    font-size:32px;
+    font-weight:800;
+    margin:15px 0;
+    color: #2c3e2f;
+}
+.plan p {
+    color: #3a3a4a;
+}
+
+/* ===== CLASSES GRID ===== */
+.class-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    margin-top: 20px;
+}
+.class-card{
+    padding:28px;
+    border-radius:24px;
+    text-align: center;
+}
+.class-card h3{
+    color: var(--primary);
+    font-size: 1.6rem;
+}
+
+/* ===== TRAINERS ===== */
+.trainers{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top: 20px;
+}
+.trainer{
+    padding:28px 20px;
+    border-radius:28px;
+    text-align:center;
+}
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background: linear-gradient(145deg, #e63946, #b91c2c);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 16px;
+    font-weight:bold;
+    font-size: 28px;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+}
+
+/* ===== CONTACT ===== */
+.contact-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top: 20px;
+}
+form input, form select, form textarea{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:16px;
+    border:1px solid rgba(0,0,0,0.1);
+    border-radius:40px;
+    background: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+form input:focus, form select:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(230,57,70,0.2);
+}
+form button.btn {
+    border: none;
+    cursor: pointer;
+    width: auto;
+    padding: 12px 32px;
+    border-radius: 40px;
+    font-size: 1rem;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background: rgba(0, 0, 0, 0.78) !important;
+    backdrop-filter: blur(4px);
+    color:#f0f0f0;
+    text-align:center;
+    padding:22px;
+    font-weight: 400;
+    border-top: 1px solid rgba(255,255,200,0.1);
+}
+
+/* ===== TYPOGRAPHY REFINEMENTS ===== */
+h2 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #1e1e2a, #2d2d3a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+p {
+    color: #2c2c3a;
+    font-weight: 450;
+}
+.hero p, .hero li {
+    color: #2c2c3a;
+}
+ul li {
+    list-style: none;
+    margin-left: 0;
+}
+.hero ul li::before {
+    content: "💪 ";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .hero-content,
+    .feature-box,
+    .plans,
+    .class-grid,
+    .trainers,
+    .contact-box{
+        grid-template-columns:1fr;
+    }
+    .hero h1{
+        font-size:36px;
+    }
+    section{
+        padding: 60px 6%;
+    }
+    .nav a{
+        margin-left: 15px;
+        font-size: 14px;
+    }
+    .logo{
+        font-size: 20px;
+    }
+}
+@media(max-width: 550px) {
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    header {
+        padding: 8px 0;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    h2 {
+        font-size: 1.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">Iron<span>Pulse</span></div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#plans">Plans</a>
+            <a href="#classes">Classes</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== HOME SECTION ===== -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div>
+            <h1>Train Hard. Stay Fit. <span>Be Strong.</span></h1>
+            <p style="font-size:1.1rem; margin-top:8px;">
+                IronPulse Gym Club provides professional training, modern equipment,
+                and a motivating environment to help you achieve your fitness goals.
+            </p>
+            <ul style="margin-top: 20px;">
+                <li>✔ Certified Trainers</li>
+                <li>✔ 24/7 Access</li>
+                <li>✔ Nutrition Guidance</li>
+            </ul>
+            <a href="#plans" class="btn">Join Now →</a>
+        </div>
+
+        <div>
+            <h3 style="font-size:1.8rem; margin-bottom:16px;">Why Choose Us?</h3>
+            <p style="font-size:1rem; line-height:1.5;">
+                Whether you want weight loss, muscle gain, or flexibility,
+                our customized programs ensure safe and effective results.
+                Experience premium equipment and supportive community.
+            </p>
+            <div style="margin-top: 28px; background: rgba(230,57,70,0.08); padding: 16px; border-radius: 28px;">
+                <p>🔥 500+ active members | 🔥 5-star rated coaching</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+    <h2>Our Key Features</h2>
+    <div class="feature-box">
+        <div class="feature">
+            <h3>🏋️ Personal Training</h3>
+            <p>One-on-one coaching with customized workout plans tailored to your body type & goals.</p>
+        </div>
+        <div class="feature">
+            <h3>🔥 Group Workouts</h3>
+            <p>HIIT, Strength, Yoga and Cardio group sessions led by elite instructors.</p>
+        </div>
+        <div class="feature">
+            <h3>🥗 Nutrition Support</h3>
+            <p>Simple vegetarian-friendly diet guidance & macro planning for optimal results.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MEMBERSHIP PLANS ===== -->
+<section id="plans">
+    <h2>Membership Plans</h2>
+    <div class="plans">
+        <div class="plan">
+            <h3>Starter</h3>
+            <p class="price">$29<span style="font-size:1rem;">/month</span></p>
+            <p>Basic gym access + Locker room</p>
+            <p style="margin-top:12px;">✔ Equipment access</p>
+            <a href="#contact" class="btn" style="margin-top:18px; padding:8px 20px;">Get Started</a>
+        </div>
+        <div class="plan">
+            <h3>Plus</h3>
+            <p class="price">$49<span style="font-size:1rem;">/month</span></p>
+            <p>Unlimited classes + 24/7 access</p>
+            <p style="margin-top:12px;">✔ All group sessions ✔ Sauna</p>
+            <a href="#contact" class="btn" style="margin-top:18px; padding:8px 20px;">Join Plus</a>
+        </div>
+        <div class="plan">
+            <h3>Elite</h3>
+            <p class="price">$89<span style="font-size:1rem;">/month</span></p>
+            <p>Personal training + nutrition plan + recovery zone</p>
+            <p style="margin-top:12px;">✔ 1-on-1 coaching ✔ Priority booking</p>
+            <a href="#contact" class="btn" style="margin-top:18px; padding:8px 20px;">Go Elite</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CLASSES PAGE ===== -->
+<section class="classes" id="classes">
+    <h2>Our Signature Classes</h2>
+    <div class="class-grid">
+        <div class="class-card">
+            <h3>🏋️‍♂️ Strength Training</h3>
+            <p>Build lean muscle, boost metabolism with advanced lifting techniques.</p>
+            <span style="display:inline-block; margin-top:12px; color:var(--primary); font-weight:600;">Mon/Wed/Fri</span>
+        </div>
+        <div class="class-card">
+            <h3>⚡ HIIT Burn</h3>
+            <p>High-intensity intervals to torch fat and skyrocket endurance.</p>
+            <span style="display:inline-block; margin-top:12px; color:var(--primary); font-weight:600;">Tue/Thu/Sat</span>
+        </div>
+        <div class="class-card">
+            <h3>🧘 Yoga Flow</h3>
+            <p>Improve flexibility, reduce stress and connect mind-muscle.</p>
+            <span style="display:inline-block; margin-top:12px; color:var(--primary); font-weight:600;">Daily Morning</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRAINERS ===== -->
+<section>
+    <h2>Meet Our Trainers</h2>
+    <div class="trainers">
+        <div class="trainer">
+            <div class="avatar">AP</div>
+            <h3>Arjun Patel</h3>
+            <p>Strength Coach | 10+ years exp</p>
+            <p style="font-size:0.85rem;">Specialist in powerlifting & muscle hypertrophy</p>
+        </div>
+        <div class="trainer">
+            <div class="avatar">SN</div>
+            <h3>Simran Noor</h3>
+            <p>HIIT & Athletic Trainer</p>
+            <p style="font-size:0.85rem;">Former athlete, explosive conditioning expert</p>
+        </div>
+        <div class="trainer">
+            <div class="avatar">KS</div>
+            <h3>Kavya Shah</h3>
+            <p>Yoga & Mobility Expert</p>
+            <p style="font-size:0.85rem;">Certified Vinyasa & functional mobility coach</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+        <div>
+            <p style="margin-bottom: 16px;"><b>📍 Address:</b> 22 Fitness Avenue, Downtown, India</p>
+            <p style="margin-bottom: 16px;"><b>📞 Phone:</b> +91 90000 00000</p>
+            <p style="margin-bottom: 16px;"><b>✉️ Email:</b> info@ironpulse.com</p>
+            <p style="margin-top: 28px; background: rgba(0,0,0,0.04); padding: 12px; border-radius: 24px;">
+            ⏱️ Open 24/7 — Come train anytime, real gym community.
+            </p>
+        </div>
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <select>
+                <option>Select Goal</option>
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>General Fitness</option>
+                <option>Strength Training</option>
+            </select>
+            <textarea rows="4" placeholder="Tell us about your fitness journey..."></textarea>
+            <button class="btn" type="submit">Send Message →</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 IronPulse Gym Club | Elevate Your Strength | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
